@@ -49,8 +49,8 @@ make          # 또는 make help
 | 명령어 | 하는 일 | 자세히 |
 | --- | --- | --- |
 | `make start ISSUE=12 NAME=login-ui` | 이슈 #12 작업 브랜치 생성 + 담당자 지정 | [[작업 시작 스크립트]] |
-| `make pr` | 현재 브랜치로 PR 생성 | [[PR 생성 스크립트]] |
-| `make pr REVIEWER=gsmin02` | 리뷰어 지정해서 PR 생성 | [[PR 생성 스크립트]] |
+| `make pr` | 현재 브랜치로 PR 생성 (리뷰어 자동 지정) | [[PR 생성 스크립트]] |
+| `make pr REVIEWER=gsmin02` | 메인테이너 외 리뷰어를 추가해서 PR 생성 | [[PR 생성 스크립트]] |
 | `make pr-draft` | Draft PR 생성 | [[PR 생성 스크립트]] |
 
 ---
@@ -64,7 +64,7 @@ make          # 또는 make help
 | PR 올리기 전 | `make check` |
 | CI 에서 포맷 검사가 실패했을 때 | `make format` → 커밋 → push |
 | 빌드가 갑자기 안 될 때 | `make clean` |
-| 작업을 다 했을 때 | `make pr REVIEWER=아이디` |
+| 작업을 다 했을 때 | `make pr` |
 
 ---
 

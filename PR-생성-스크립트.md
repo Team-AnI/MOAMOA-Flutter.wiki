@@ -9,9 +9,9 @@
 ## 한 줄 요약
 
 ```bash
-make pr REVIEWER=gsmin02
+make pr
 # 또는
-scripts/pr.sh -r gsmin02
+scripts/pr.sh
 ```
 
 ---
@@ -22,7 +22,8 @@ scripts/pr.sh -r gsmin02
 2. 이슈 제목으로 **PR 제목**을 만듭니다.
 3. PR 템플릿에 `close #12` 를 채워 **PR 본문**을 만듭니다. (이 브랜치의 커밋 목록도 참고용 주석으로 넣어줍니다)
 4. 브랜치를 push 합니다. (이때 [[Git Hooks]] 의 push 전 검사가 실행됩니다)
-5. PR 을 만들고, 담당자를 나로 / 리뷰어를 지정합니다.
+5. PR 을 만들고, 담당자를 나로 지정합니다.
+6. **리뷰어는 메인테이너가 자동으로 지정됩니다.** (아래 [리뷰어 자동 지정](#리뷰어-자동-지정) 참고)
 
 이미 열린 PR 이 있으면 PR 은 새로 만들지 않고 **push 만** 합니다. 작업을 이어서 올릴 때도 그냥 `make pr` 하면 됩니다.
 
@@ -40,6 +41,22 @@ scripts/pr.sh -r gsmin02
 
 ---
 
+## 리뷰어 자동 지정
+
+저장소의 `.github/CODEOWNERS` 설정으로, **모든 PR 에 메인테이너가 리뷰어로 자동 지정**됩니다.
+`make pr` 로 만들든, GitHub 웹에서 만들든 똑같이 적용됩니다.
+
+| 메인테이너 (`@Team-AnI/moamoa-reviewers`) |
+| --- |
+| @SangWook16074, @wjddns0122, @seongeunii, @yhKim26 |
+
+- PR 작성자 본인은 자동으로 빠집니다. (메인테이너가 PR 을 올리면 나머지 메인테이너에게 요청)
+- 머지하려면 이 중 **1명 이상의 Approve** 가 필요합니다.
+- 특정 팀원에게도 리뷰를 받고 싶으면 `-r 아이디` 로 추가하세요.
+- 메인테이너 변경은 GitHub 의 **Team-AnI → Teams → moamoa-reviewers** 에서 멤버만 수정하면 됩니다. (코드 수정 불필요)
+
+---
+
 ## 사용법
 
 ```bash
@@ -48,7 +65,7 @@ scripts/pr.sh [옵션]
 
 | 옵션 | 설명 |
 | --- | --- |
-| `-r`, `--reviewer <아이디>` | 리뷰어 지정. 여러 명은 쉼표로: `-r gsmin02,stdiodh` |
+| `-r`, `--reviewer <아이디>` | 메인테이너 **외에** 리뷰어를 추가로 지정. 여러 명은 쉼표로: `-r gsmin02,stdiodh` |
 | `-d`, `--draft` | **Draft PR** 로 생성 (아직 작업 중일 때) |
 | `-T`, `--title <제목>` | PR 제목의 subject 직접 지정 |
 | `-w`, `--web` | PR 생성 후 브라우저로 열기 |
@@ -59,7 +76,7 @@ scripts/pr.sh [옵션]
 
 ```bash
 make pr                         # 기본
-make pr REVIEWER=gsmin02        # 리뷰어 지정
+make pr REVIEWER=gsmin02        # 리뷰어 추가 지정
 make pr-draft                   # Draft PR
 make pr-draft REVIEWER=gsmin02
 ```
@@ -69,7 +86,7 @@ make pr-draft REVIEWER=gsmin02
 ## 예시
 
 ```bash
-# 리뷰어 2명 지정 + 생성 후 브라우저로 열기
+# 메인테이너 외 리뷰어 2명 추가 + 생성 후 브라우저로 열기
 scripts/pr.sh -r gsmin02,stdiodh -w
 
 # 작업 중 공유용 Draft PR
@@ -105,4 +122,4 @@ scripts/pr.sh --dry-run
 | `main 대비 새 커밋이 없습니다` | 아직 커밋한 내용이 없습니다. 커밋 후 다시 실행하세요. |
 | `커밋하지 않은 변경사항이 있습니다` (경고) | 커밋 안 한 파일은 PR 에 포함되지 않습니다. 필요하면 커밋 후 다시 실행하세요. |
 | `포맷이 맞지 않는 파일이 있습니다` 로 push 실패 | push 전 검사에 걸렸습니다. `make format` → 커밋 → 다시 `make pr` |
-| `리뷰어가 지정되지 않았습니다` (경고) | PR 은 만들어졌습니다. PR 페이지에서 리뷰어를 지정하거나 `gh pr edit --add-reviewer <아이디>` |
+| PR 에 리뷰어가 안 붙어 있음 | `main` 에 `.github/CODEOWNERS` 가 있는지, 본인이 유일한 메인테이너가 아닌지 확인하세요. 직접 추가: `gh pr edit --add-reviewer <아이디>` |
